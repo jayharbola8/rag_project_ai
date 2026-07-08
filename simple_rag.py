@@ -14,7 +14,7 @@ from PyPDF2 import PdfReader
 
 
 load_dotenv()
-openai.api_key="OPENAI_API_KEY"
+openai.api_key = os.getenv("OPENAI_API_KEY")
 class embedding_model:
     def __init__(self,model_type):
         if model_type=="openai":
@@ -109,7 +109,7 @@ query:{query}
 def rag_pipeline(query,collection,llm):
     chunk=user_query(query,collection)
     prompt=augmentprompt(query,chunk)
-    message=[{"role":"system","content":"u are a helpfull assistent"},{
+    message=[{"role":"system","content":"You are a helpful assistant"},{
         "role":"user","content":prompt
     }]
     response=llm.generate_ans(message)
